@@ -90,7 +90,7 @@ const PROJECTS = [
     description: 'Explore real SystemC hardware simulations in a browser-based C++ environment. Inspect logic gates, follow ripple carry propagation, analyze automatically extracted architecture, and trace CPU–memory transactions.',
     githubUrl: 'https://github.com/Ertugrulmutlu/from-lab-to-code/tree/main/06-systemc-architecture-playground',
     articleUrl: 'https://dev.to/ertugrulmutlu/from-lab-to-code-6-exploring-hardware-simulation-with-c-and-systemc-5b1h',
-    status: 'published', featured: true, icon: 'chip', accent: 'teal',
+    status: 'published', featured: false, icon: 'chip', accent: 'teal',
     previewSteps: ['SystemC Code', 'Logic & Carry', 'VCD Waveforms', 'CPU / TLM'],
     previewImages: [
       'assets/systemc-code.svg',
@@ -99,12 +99,26 @@ const PROJECTS = [
       'assets/systemc-tlm.svg'
     ]
   },
-  {id:'07',title:'Robotics Kinematics',short:'Forward · Inverse · Geometry',category:'Robotics',description:'Exploring robotic geometry through code.',githubUrl:'',articleUrl:'',status:'planned',featured:false,icon:'robot',accent:'amber'},
-  {id:'08',title:'Sensor Fusion',short:'Kalman Filter · IMU · GPS',category:'Signal Processing',description:'Combining imperfect measurements.',githubUrl:'',articleUrl:'',status:'planned',featured:false,icon:'cube',accent:'sky'},
-  {id:'09',title:'System Simulation',short:'Modeling · Visualization · Analysis',category:'Simulation',description:'Turning mathematical models into experiments.',githubUrl:'',articleUrl:'',status:'planned',featured:false,icon:'chart',accent:'pink'}
+  {
+    id: '07', title: 'Network Simulation Playground',
+    short: 'TCP/UDP · Wireless · Routing · Mobility · QoS',
+    category: 'Networking',
+    description: 'Watch packets travel through a network, explore bandwidth contention and wireless channels, observe routing recovery and mobile nodes, and compare voice traffic quality. A local Python teaching simulator with interactive event replay and reproducible experiments.',
+    githubUrl: 'https://github.com/Ertugrulmutlu/from-lab-to-code/tree/main/07-network-simulation-playground',
+    articleUrl: 'https://dev.to/ertugrulmutlu/from-lab-to-code-07-building-an-interactive-network-simulation-playground-2h31',
+    status: 'published', featured: true, icon: 'network', accent: 'violet',
+    previewSteps: ['TCP / UDP', 'Wireless Channels', 'Routing & Mobility', 'VoIP & QoS'],
+    previewImages: [
+      'assets/network-bottleneck.svg',
+      'assets/network-wireless.svg',
+      'assets/network-routing.svg',
+      'assets/network-qos.svg'
+    ],
+    visualLabel: 'Illustrations of network contention, wireless channel sharing, routing and mobility, and voice traffic prioritization'
+  },
 ];
 
-const CATEGORY_ORDER=['All','Computer Vision','Machine Learning','Signal Processing','Audio','Embedded','Control','Robotics','Simulation'];
+const CATEGORY_ORDER=['All','Computer Vision','Machine Learning','Signal Processing','Audio','Embedded','Control','Robotics','Networking','Simulation'];
 const $ = (id) => document.getElementById(id);
 let activeCategory='All';
 
@@ -119,6 +133,7 @@ const ICONS = {
   layers:'<path d="m12 2 10 6-10 6L2 8l10-6Zm-10 11 10 6 10-6M2 18l10 6 10-6"/>',
   robot:'<path d="M5 19h14M8 19v-3l4-3 3-5m-7 8-3-5m10-3 3-3M4 8h4l3 4"/><circle cx="15" cy="8" r="2"/><circle cx="5" cy="8" r="2"/><circle cx="19" cy="5" r="2"/>',
   cube:'<path d="m12 2 9 5v10l-9 5-9-5V7l9-5Zm0 10 9-5m-9 5-9-5m9 5v10"/>',
+  network:'<rect x="9" y="2" width="6" height="5" rx="1"/><rect x="2" y="17" width="6" height="5" rx="1"/><rect x="16" y="17" width="6" height="5" rx="1"/><path d="M12 7v5M5 17v-5h14v5"/>',
   chart:'<path d="M3 21h18M6 17V9m4 8V4m4 13v-6m4 6V2"/>',
   document:'<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/>',
   github:'<path d="M12 .7A11.3 11.3 0 0 0 8.42 22.72c.56.1.77-.25.77-.55v-2.1c-3.14.69-3.81-1.34-3.81-1.34-.51-1.3-1.25-1.65-1.25-1.65-1.03-.71.08-.69.08-.69 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.24.72-1.52-2.5-.28-5.12-1.25-5.12-5.59 0-1.24.44-2.25 1.17-3.05-.12-.28-.5-1.44.11-3.01 0 0 .96-.31 3.12 1.17a10.83 10.83 0 0 1 5.68 0c2.17-1.48 3.12-1.17 3.12-1.17.62 1.57.23 2.73.11 3.01.73.8 1.17 1.81 1.17 3.05 0 4.35-2.62 5.3-5.13 5.58.41.36.77 1.06.77 2.13v3.16c0 .3.2.66.78.55A11.3 11.3 0 0 0 12 .7Z"/>'
@@ -147,8 +162,9 @@ function action(text,url,icon,style='') {
     : `<span class="action-link action-disabled ${style}" aria-label="${escapeHTML(text)}: coming soon" title="Coming soon">${inner}</span>`;
 }
 function renderFeatured() {
-  const project=PROJECTS.find(p=>p.featured&&p.status==='published') || PROJECTS.find(p=>p.status==='published');
+  const project=PROJECTS.find(p=>p.featured&&['published','ready'].includes(p.status)) || PROJECTS.find(p=>p.status==='published');
   if(!project) { $('featured').hidden=true; return; }
+  $('featured-visual').setAttribute('aria-label',project.visualLabel || `Illustrated previews of ${project.title}`);
   $('featured-title').textContent=`Project #${project.id} — ${project.title}`;
   $('featured-subtitle').textContent=project.short;
   $('featured-description').textContent=project.description;
@@ -172,11 +188,12 @@ function renderFilters() {
   $('category-filters').querySelectorAll('button').forEach(button=>button.addEventListener('click',()=>{activeCategory=button.dataset.category;renderFilters();renderProjects();}));
 }
 function cardMarkup(project) {
-  const planned=project.status!=='published';
-  return `<article class="project-card ${planned?'is-planned':'is-published'}" style="--card-accent:var(--accent-${escapeHTML(project.accent||'cyan')})">
+  const ready=project.status==='ready';
+  const planned=project.status==='planned';
+  return `<article class="project-card ${ready?'is-ready':planned?'is-planned':'is-published'}" style="--card-accent:var(--accent-${escapeHTML(project.accent||'cyan')})">
     <div class="project-symbol">${svg(project.icon,'project-symbol-icon')}</div>
     <div class="project-body">
-      <div class="project-eyebrow"><span class="project-number">${escapeHTML(project.id)}</span><span class="project-status ${planned?'status-planned':'status-live'}">${planned?'COMING SOON':'PUBLISHED'}</span></div>
+      <div class="project-eyebrow"><span class="project-number">${escapeHTML(project.id)}</span><span class="project-status ${ready?'status-ready':planned?'status-planned':'status-live'}">${ready?'READY TO RELEASE':planned?'COMING SOON':'PUBLISHED'}</span></div>
       <h3 title="${escapeHTML(project.title)}">${escapeHTML(project.title)}</h3>
       <p title="${escapeHTML(project.short)}">${escapeHTML(project.short)}</p>
       <div class="card-links">${action('Project',project.githubUrl,'github')}${action('Article',project.articleUrl,'document')}</div>
@@ -185,10 +202,12 @@ function cardMarkup(project) {
 function renderProjects() {
   const visible=activeCategory==='All'?PROJECTS:PROJECTS.filter(p=>p.category===activeCategory);
   const live=PROJECTS.filter(p=>p.status==='published').length;
-  const planned=PROJECTS.length-live;
-  $('project-count').innerHTML=`<span class="count-mark" aria-hidden="true">▱</span><strong>${live} published</strong><span class="count-dot">·</span>${planned} planned`;
+  const ready=PROJECTS.filter(p=>p.status==='ready').length;
+  const planned=PROJECTS.filter(p=>p.status==='planned').length;
+  $('project-count').innerHTML=`<span class="count-mark" aria-hidden="true">▱</span><strong>${live} published</strong>${ready?`<span class="count-dot">·</span>${ready} ready`:""}${planned?`<span class="count-dot">·</span>${planned} planned`:""}`;
   $('project-grid').innerHTML=visible.length?visible.map(cardMarkup).join(''):'<p class="empty-state">No projects in this category yet.</p>';
 }
 renderFeatured();
 renderFilters();
 renderProjects();
+

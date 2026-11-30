@@ -2,7 +2,7 @@
 
 **Small engineering projects. Real implementations. Clear results.**
 
-![Projects](https://img.shields.io/badge/Projects-06-7C3AED?style=flat-square)
+![Projects](https://img.shields.io/badge/Projects-07-7C3AED?style=flat-square)
 ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
 ![C++](https://img.shields.io/badge/C++-00599C?style=flat-square&logo=cplusplus&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-22C55E?style=flat-square)
@@ -14,6 +14,10 @@ Each project explores a different engineering discipline through working impleme
 [Project Website](https://ertugrulmutlu.github.io/from-lab-to-code/) · [DEV.to Series](https://dev.to/ertugrulmutlu/series/45513)
 
 ---
+
+<!-- release-progress -->
+**7 of 8 projects published.** One final installment remains.
+<!-- /release-progress -->
 
 ## Project Collection
 
@@ -101,6 +105,18 @@ A browser-based hardware modeling environment combining editable C++ source file
 
 ---
 
+### 07 — Network Simulation Playground
+
+*From Packets to Network Behavior*
+
+An interactive environment for exploring network communication, routing, mobility, wireless channels, and quality of service.
+
+**Topics:** TCP/UDP · wireless channels · routing · mobility · QoS
+
+[Source Code](07-network-simulation-playground/) · [Technical Article](https://dev.to/ertugrulmutlu/from-lab-to-code-07-building-an-interactive-network-simulation-playground-2h31)
+
+---
+
 ## Engineering Domains
 
 - Computer Vision & Image Processing
@@ -109,6 +125,7 @@ A browser-based hardware modeling environment combining editable C++ source file
 - Machine Learning & Computational Efficiency
 - Real-Time Systems & Control Engineering
 - Computer Architecture & Embedded Systems
+- Computer Networks & Communication
 
 ## Project Philosophy
 
@@ -146,7 +163,11 @@ Select a project and follow the instructions in its README.
 
 ## License
 
-Original source code is released under the [MIT License](LICENSE). Third-party dependencies retain their respective licenses. External assets must only be redistributed with appropriate permission.
+<!-- project-license-note -->
+The repository-level MIT license applies unless a project specifies otherwise. See the LICENSE file in each project directory for project-specific terms. Third-party components retain their respective licenses.
+<!-- /project-license-note -->
+
+Except where a project specifies another license, original source code is released under the [MIT License](LICENSE). Third-party dependencies retain their respective licenses. External assets must only be redistributed with appropriate permission.
 
 ---
 

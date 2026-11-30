@@ -226,3 +226,8 @@ a:focus-visible, button:focus-visible { outline: 3px solid #76cbff; outline-offs
 /* Fallback artwork for future featured projects without preview images. */
 .feature-image-placeholder { display:grid; place-items:center; background:radial-gradient(circle at 65% 30%,#1762a5,#0b2748 52%,#061327); }
 .feature-image-placeholder::before { content:'</>'; color:#82cbff; font:700 28px 'Space Grotesk',sans-serif; letter-spacing:-.13em; }
+
+/* Project #07: release preparation state. */
+.status-ready { color:#c7a6ff; }
+.featured-links .action-disabled { color:#8295af; background:#0b1c34; border:1px solid #28435f; box-shadow:none; opacity:.72; cursor:not-allowed; }
+.featured-links .action-disabled:hover { color:#8295af; background:#0b1c34; border-color:#28435f; transform:none; box-shadow:none; }
