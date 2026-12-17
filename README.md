@@ -2,7 +2,7 @@
 
 **Small engineering projects. Real implementations. Clear results.**
 
-![Projects](https://img.shields.io/badge/Projects-07-7C3AED?style=flat-square)
+![Projects](https://img.shields.io/badge/Projects-08-7C3AED?style=flat-square)
 ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
 ![C++](https://img.shields.io/badge/C++-00599C?style=flat-square&logo=cplusplus&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-22C55E?style=flat-square)
@@ -16,7 +16,7 @@ Each project explores a different engineering discipline through working impleme
 ---
 
 <!-- release-progress -->
-**7 of 8 projects published.** One final installment remains.
+**8 of 8 projects published.** The series is complete: eight engineering perspectives, one journey from theory to code.
 <!-- /release-progress -->
 
 ## Project Collection
@@ -117,6 +117,18 @@ An interactive environment for exploring network communication, routing, mobilit
 
 ---
 
+### 08 — Control Systems Playground
+
+*From Physics to Feedback Control*
+
+An interactive environment for exploring dynamic systems, feedback, frequency response, trajectories, and Arduino-based control concepts.
+
+**Topics:** Nonlinear modeling · state-space · Bode analysis · feedback · trajectories · Arduino
+
+[Source Code](08-control-systems-playground/) · [Technical Article](https://dev.to/ertugrulmutlu/from-lab-to-code-08-exploring-control-systems-physics-simulation-and-arduino-12mk)
+
+---
+
 ## Engineering Domains
 
 - Computer Vision & Image Processing
@@ -126,6 +138,7 @@ An interactive environment for exploring network communication, routing, mobilit
 - Real-Time Systems & Control Engineering
 - Computer Architecture & Embedded Systems
 - Computer Networks & Communication
+- Control Systems & Physical Simulation
 
 ## Project Philosophy
 

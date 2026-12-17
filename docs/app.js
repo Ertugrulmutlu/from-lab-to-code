@@ -106,7 +106,7 @@ const PROJECTS = [
     description: 'Watch packets travel through a network, explore bandwidth contention and wireless channels, observe routing recovery and mobile nodes, and compare voice traffic quality. A local Python teaching simulator with interactive event replay and reproducible experiments.',
     githubUrl: 'https://github.com/Ertugrulmutlu/from-lab-to-code/tree/main/07-network-simulation-playground',
     articleUrl: 'https://dev.to/ertugrulmutlu/from-lab-to-code-07-building-an-interactive-network-simulation-playground-2h31',
-    status: 'published', featured: true, icon: 'network', accent: 'violet',
+    status: 'published', featured: false, icon: 'network', accent: 'violet',
     previewSteps: ['TCP / UDP', 'Wireless Channels', 'Routing & Mobility', 'VoIP & QoS'],
     previewImages: [
       'assets/network-bottleneck.svg',
@@ -115,6 +115,18 @@ const PROJECTS = [
       'assets/network-qos.svg'
     ],
     visualLabel: 'Illustrations of network contention, wireless channel sharing, routing and mobility, and voice traffic prioritization'
+  },
+  {
+    id: '08', title: 'Control Systems Playground',
+    short: 'Physical modeling · Bode · Feedback · Trajectories · Arduino',
+    category: 'Control',
+    description: 'Explore a virtual air-levitation plant, compare nonlinear and linear models, tune proportional and lead controllers, and follow smooth trajectories with two-degree-of-freedom control. A local Python simulation with a portable C++ controller core; no hardware validation claimed.',
+    githubUrl: 'https://github.com/Ertugrulmutlu/from-lab-to-code/tree/main/08-control-systems-playground',
+    articleUrl: 'https://dev.to/ertugrulmutlu/from-lab-to-code-08-exploring-control-systems-physics-simulation-and-arduino-12mk',
+    status: 'published', featured: true, icon: 'gauge', accent: 'teal',
+    previewSteps: ['Physical Model', 'Controller Response', 'Bode Analysis', 'Digital Control'],
+    previewImages: ['assets/control-plant.png', 'assets/control-response.png', 'assets/control-bode.png', 'assets/control-digital.png'],
+    visualLabel: 'Actual local simulator screenshots: air levitation, time response, frequency response and sampled control'
   },
 ];
 
@@ -204,7 +216,7 @@ function renderProjects() {
   const live=PROJECTS.filter(p=>p.status==='published').length;
   const ready=PROJECTS.filter(p=>p.status==='ready').length;
   const planned=PROJECTS.filter(p=>p.status==='planned').length;
-  $('project-count').innerHTML=`<span class="count-mark" aria-hidden="true">▱</span><strong>${live} published</strong>${ready?`<span class="count-dot">·</span>${ready} ready`:""}${planned?`<span class="count-dot">·</span>${planned} planned`:""}`;
+  $('project-count').innerHTML=`<span class="count-mark" aria-hidden="true">▱</span><strong>${live} published</strong><span class="count-dot">·</span>Series complete${ready?`<span class="count-dot">·</span>${ready} ready`:""}${planned?`<span class="count-dot">·</span>${planned} planned`:""}`;
   $('project-grid').innerHTML=visible.length?visible.map(cardMarkup).join(''):'<p class="empty-state">No projects in this category yet.</p>';
 }
 renderFeatured();
